@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PERSONAL PORTFOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030a14;--panel:rgba(6,24,40,.72);--cyan:#2fd8ff;--cyan-d:#12708f;--text:#bfeaff;--red:#ff2a4d;--line:rgba(47,216,255,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Rajdhani,system-ui,sans-serif;font-size:18px;line-height:1.5;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+radial-gradient(circle at 50% 40%,rgba(47,216,255,.14),transparent 55%),
+radial-gradient(circle at 85% 70%,rgba(255,42,77,.08),transparent 40%),
+linear-gradient(var(--line) 1px,transparent 1px) 0 0/60px 60px,
+linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 60px;opacity:.35}
+.frame{position:fixed;inset:10px;z-index:1;pointer-events:none;border:1px solid var(--line)}
+.frame::before,.frame::after{content:"";position:absolute;width:40px;height:40px;border:3px solid var(--cyan)}
+.frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+header,main,footer{position:relative;z-index:2}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 40px;gap:20px;flex-wrap:wrap}
+.logo{font-family:Orbitron,sans-serif;font-weight:700;letter-spacing:.12em;color:var(--cyan)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;padding:6px 16px;border:1px solid var(--line);background:var(--panel);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+nav a:hover,nav a:focus-visible{background:var(--cyan);color:#021018;outline:none}
+.hero{min-height:80vh;display:grid;place-items:center;text-align:center;padding:20px}
+.reticle{position:relative;width:min(720px,94vw);aspect-ratio:1;display:grid;place-items:center}
+.reticle svg{position:absolute;inset:0;width:100%;height:100%}
+.ring1{transform-origin:50% 50%;animation:spin 40s linear infinite}
+.ring2{transform-origin:50% 50%;animation:spin 25s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-text{position:relative;padding:0 14%}
+.photo{position:relative;width:230px;height:230px;margin:0 auto 14px;cursor:pointer;display:block;border:0;padding:0;background:none}
+.photo .img{position:absolute;inset:8px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#0b2a40,#041421);border:2px solid var(--cyan);box-shadow:0 0 22px rgba(47,216,255,.55),inset 0 0 18px rgba(47,216,255,.3);display:grid;place-items:center;color:var(--cyan);font-size:.8rem;letter-spacing:.08em;text-align:center;line-height:1.2}
+.photo .img img{width:100%;height:100%;object-fit:cover;display:block}
+.photo svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.photo:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.photo svg{animation:none}}
+@media(max-width:600px){.photo{width:170px;height:170px}.hero-text{padding:0 8%}}
+h1{font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(28px,5.4vw,52px);margin:0;letter-spacing:.06em;color:#fff;text-shadow:0 0 18px var(--cyan)}
+.role{margin:10px 0 18px;color:var(--cyan);font-size:1.15rem;letter-spacing:.08em;min-height:1.6em}
+.btn{display:inline-block;font-family:Orbitron,sans-serif;font-size:.8rem;letter-spacing:.1em;text-decoration:none;color:#021018;background:var(--cyan);padding:11px 24px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.btn:hover,.btn:focus-visible{background:#fff;outline:none}
+section{max-width:1100px;margin:0 auto;padding:60px 40px}
+h2{font-family:Orbitron,sans-serif;font-weight:500;color:var(--cyan);letter-spacing:.1em;font-size:1.4rem;margin:0 0 24px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.panel{background:var(--panel);border:1px solid var(--line);padding:22px;position:relative;backdrop-filter:blur(4px)}
+.panel::before{content:"";position:absolute;top:-1px;left:-1px;width:18px;height:18px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan)}
+.panel h3{font-family:Orbitron,sans-serif;font-weight:500;font-size:1rem;margin:0 0 8px;color:#fff;letter-spacing:.05em}
+.panel p{margin:0 0 12px}
+.desk dl{margin:0;display:grid;gap:0}
+.desk dl div{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.desk dl div:last-child{border-bottom:0}
+.desk dt{color:var(--cyan);font-family:Orbitron,sans-serif;font-size:.8rem;letter-spacing:.06em}
+.desk dd{margin:0;color:#fff}
+@media(max-width:600px){.desk dl div{grid-template-columns:1fr;gap:2px}}
+form{display:grid;gap:14px}
+input,textarea{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--line);color:#fff;padding:12px;font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--cyan)}
+label{font-size:.95rem}
+footer{text-align:center;padding:30px 20px 50px;color:var(--cyan-d)}
+@media(max-width:760px){header,section{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){.ring1,.ring2{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grid" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"></div>
+
+<header>
+  <div class="logo">PERSONAL PORTFOLIO</div>
+  <nav>
+    <a href="#about">About</a><a href="#information">Information Desk</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="reticle">
+    <svg viewBox="0 0 500 500" fill="none" stroke="#2fd8ff" aria-hidden="true">
+      <g class="ring1"><circle cx="250" cy="250" r="240" stroke-opacity=".5" stroke-dasharray="4 8"/><circle cx="250" cy="250" r="215" stroke-width="3" stroke-dasharray="120 40 30 40" stroke-opacity=".8"/></g>
+      <g class="ring2"><circle cx="250" cy="250" r="185" stroke-dasharray="2 6" stroke-opacity=".7"/><circle cx="250" cy="250" r="165" stroke-width="5" stroke-dasharray="80 50" stroke-opacity=".9"/></g>
+      <circle cx="250" cy="250" r="140" stroke-opacity=".4"/>
+      <path d="M250 0v40M250 460v40M0 250h40M460 250h40" stroke-width="2"/>
+    </svg>
+    <div class="hero-text">
+      <label class="photo" tabindex="0" title="Click to add your photo">
+        <svg viewBox="0 0 130 130" fill="none" stroke="#2fd8ff" aria-hidden="true"><circle cx="65" cy="65" r="62" stroke-width="3" stroke-dasharray="40 14 10 14"/><circle cx="65" cy="65" r="57" stroke-opacity=".5" stroke-dasharray="2 5"/></svg>
+        <span class="img" id="photoBox"><img alt="Ashaduzzaman Prio" src="photo.jpg"></span>
+        <input type="file" id="photoIn" accept="image/*" hidden>
+      </label>
+      <h1>YOUR NAME</h1>
+      <div class="role" id="role"></div>
+      <a class="btn" href="#information">View information</a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <h2>ABOUT</h2>
+  <div class="panel">
+    <p>Write two or three sentences about yourself here: who you are, what you study, and what you are looking for. Replace this text with your own story.</p>
+    <p>Based in Rajshahi, Bangladesh.</p>
+  </div>
+</section>
+
+<section id="information">
+  <h2>INFORMATION DESK</h2>
+  <div class="panel desk">
+    <dl>
+      <div><dt>Full name</dt><dd>Ashaduzzaman Prio</dd></div>
+      <div><dt>Occupation</dt><dd>Student</dd></div>
+      <div><dt>Institution</dt><dd>Rajshahi Cantonment Public School and College</dd></div>
+      <div><dt>Class</dt><dd>Eleven</dd></div>
+      <div><dt>Roll</dt><dd>26</dd></div>
+      <div><dt>Form</dt><dd>Kadam</dd></div>
+      <div><dt>Group</dt><dd>Science</dd></div>
+      <div><dt>Mobile number</dt><dd>01765730091</dd></div>
+      <div><dt>Email address</dt><dd>prioinfo14@gmail.com</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>CONTACT</h2>
+  <div class="panel">
+    <form onsubmit="return false">
+      <div><label for="n">Name</label><input id="n" autocomplete="name"></div>
+      <div><label for="e">Email</label><input id="e" type="email" autocomplete="email"></div>
+      <div><label for="m">Message</label><textarea id="m" rows="4"></textarea></div>
+      <div><a class="btn" href="mailto:prioinfo14@gmail.com">Send email</a></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© 2026 Your Name</footer>
+
+<script>
+// Particle / circuit background
+const c=document.getElementById('bg'),x=c.getContext('2d');let W,H,pts=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;pts=Array.from({length:Math.min(70,W/18|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}
+size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){x.clearRect(0,0,W,H);
+for(const p of pts){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+x.fillStyle='rgba(47,216,255,.8)';x.fillRect(p.x,p.y,2,2)}
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<140){x.strokeStyle='rgba(47,216,255,'+(.25*(1-d/140))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(a.x,b.y);x.lineTo(b.x,b.y);x.stroke()}}
+if(!still)requestAnimationFrame(draw)}
+draw();
+
+// Typed role
+const roles=['Student'];let ri=0,ci=0,del=false;const el=document.getElementById('role');
+function type(){const r=roles[ri];el.textContent=r.slice(0,ci)+'_';
+if(!del&&ci<r.length)ci++;else if(!del){el.textContent=r;return}
+else if(del&&ci>0)ci--;else{del=false;ri=(ri+1)%roles.length}
+setTimeout(type,del?40:90)}
+type();
+
+// Photo preview
+const pin=document.getElementById('photoIn'),pbox=document.getElementById('photoBox');
+pin.addEventListener('change',()=>{const f=pin.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{pbox.innerHTML='';const i=new Image();i.alt='Portrait';i.src=r.result;pbox.appendChild(i)};r.readAsDataURL(f)});
+document.querySelector('.photo').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pin.click()}});
+</script>
+</body>
+</html>
